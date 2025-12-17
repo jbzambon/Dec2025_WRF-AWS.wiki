@@ -63,3 +63,7 @@ Tags:
   - Key: parallelcluster-ui
     Value: 'true'
 ```
+
+Build ParallelCluster, will take about a half-hour or so. Wait until ParallelCluster shows _Cluster Status:_ **Create complete**
+
+Instances, Type: HeadNode, Login to Public IP e.g. `ssh -i [PEM key] ubuntu@18.222.22.50`
