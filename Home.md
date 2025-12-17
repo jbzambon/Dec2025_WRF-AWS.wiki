@@ -1,1 +1,1 @@
-[Create ParallelCluster](url)
+[Create ParallelCluster](https://github.com/jbzambon/Dec2025_WRF-AWS/wiki/Create-ParallelCluster)
