@@ -4,6 +4,10 @@ Chose US-East2 (availability of c6a and hpc6a nodes)
 
 Specified version 3.13.0. Newest as of this writing was 3.14.0 but it had a few more bugs. As of this writing, prod suggestion was 3.12.0, so this was a compromise.
 
+Check out CloudFormation to watch build, should take a few minutes. You'll get an email with a temporary password to reset at first login.
+
+This YAML should get you most of the way there, make mods accordingly.
+
 ```
 Imds:
   ImdsSupport: v2.0
@@ -22,7 +26,7 @@ HeadNode:
 Scheduling:
   Scheduler: slurm
   SlurmQueues:
-    - Name: hpc6a-48xlarge                 <- $2.88/hr on-demand as of this writing
+    - Name: hpc6a-48xlarge             <- $2.88/hr on-demand as of this writing
       AllocationStrategy: lowest-price
       ComputeResources:
         - Name: hpc6a-48xlarge-cr-0
@@ -45,16 +49,16 @@ Scheduling:
 Region: us-east-2
 Image:
   Os: ubuntu2204
-SharedStorage:                        <- Fast Lustre storage for shared (login + compute nodes) storage
+SharedStorage:                         <- Fast Lustre storage for shared (login + compute nodes) storage
   - Name: FsxLustre0
     StorageType: FsxLustre
     MountDir: /shared
     FsxLustreSettings:
-      DeletionPolicy: Delete          <- Delete after cluster is deleted so you don't have zombie volumes
-      StorageCapacity: 1200           <- Storage in increments of 1.2TB ($125/mo per 1.2TB with compression)
-      DeploymentType: PERSISTENT_2    <- Best storage for scratch jobs
-      PerUnitStorageThroughput: 250   <- Slightly faster than default (125MB/s)
-      DataCompressionType: LZ4        <- 50% savings on storage, no apparent impact on performance
+      DeletionPolicy: Delete           <- Delete after cluster is deleted so you don't have zombie volumes
+      StorageCapacity: 1200            <- Storage in increments of 1.2TB ($125/mo per 1.2TB with compression)
+      DeploymentType: PERSISTENT_2     <- Best storage for scratch jobs
+      PerUnitStorageThroughput: 250    <- Slightly faster than default (125MB/s)
+      DataCompressionType: LZ4         <- 50% savings on storage, no apparent impact on performance
 Tags:
   - Key: parallelcluster-ui
     Value: 'true'
