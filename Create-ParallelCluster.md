@@ -35,7 +35,7 @@ Scheduling:
           MinCount: 0
           MaxCount: 4
           Efa:
-            Enabled: true
+            Enabled: true              <- Elastic Fiber Adapter, essential for performance for >1 compute node jobs
       ComputeSettings:
         LocalStorage:
           RootVolume:
